@@ -1,0 +1,369 @@
+
+      :root {
+        --bg: #14161c;
+        --panel: #1d2028;
+        --line: #323744;
+        --ink: #eceef3;
+        --mute: #9097a8;
+        --accent: #f2b134;
+        color-scheme: dark;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.4 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: minmax(0, 820px);
+        gap: 16px;
+        padding: 16px;
+        justify-content: center;
+      }
+      @media (max-width: 1100px) {
+        .app {
+          grid-template-columns: minmax(0, 720px);
+        }
+      }
+      canvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        background: #000;
+        border-radius: 6px;
+        display: block;
+        cursor: pointer;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0 0 6px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      select,
+      input,
+      button {
+        font: inherit;
+        color: var(--ink);
+        background: #262a35;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 6px 8px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      button.main {
+        background: var(--accent);
+        color: #1a1405;
+        border-color: var(--accent);
+        font-weight: 600;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      select {
+        flex: 1;
+        min-width: 0;
+      }
+      label select {
+        width: 100%;
+      }
+      #roster {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-height: 200px;
+        overflow: auto;
+      }
+      .chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 6px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .chip.on {
+        border-color: var(--accent);
+        background: #2a2619;
+      }
+      .chip img,
+      .chip i {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        border-radius: 4px;
+        flex: none;
+      }
+      .chip span {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .chip small {
+        color: var(--mute);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        color: var(--mute);
+        font-size: 12px;
+      }
+      label input {
+        width: 100%;
+      }
+      label.full {
+        grid-column: 1/-1;
+      }
+      label.chk {
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+      }
+      label.chk input {
+        width: auto;
+      }
+      .hint {
+        color: var(--mute);
+        font-size: 12px;
+        margin: 0;
+      }
+      .drop {
+        outline: 3px dashed var(--accent);
+        outline-offset: -8px;
+      }
+      .wpick {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+      }
+      .wbtn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 4px 2px;
+        font-size: 10px;
+        min-width: 0;
+      }
+      .wbtn span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .wbtn.on {
+        border-color: var(--accent);
+        background: #2a2619;
+      }
+      button.on {
+        border-color: var(--accent);
+        background: #2a2619;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+      section {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #editor {
+        display: contents;
+      }
+      .panel {
+        gap: 10px;
+      }
+      @media (min-width: 1101px) {
+        .panel {
+          position: sticky;
+          top: 16px;
+          max-height: calc(100vh - 32px);
+          overflow: auto;
+        }
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+      }
+      .tabs button {
+        flex: 1;
+        padding: 6px 4px;
+      }
+      #roster {
+        flex-direction: row;
+        max-height: none;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .chip {
+        flex-direction: column;
+        flex: none;
+        width: 76px;
+        gap: 2px;
+        text-align: center;
+        padding: 6px 4px;
+      }
+      .chip img,
+      .chip i {
+        width: 44px;
+        height: 44px;
+      }
+      .chip span {
+        width: 100%;
+        font-size: 12px;
+      }
+      .chip small {
+        font-size: 10px;
+      }
+      .rosterbar {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      #sndList {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .srow {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .srow span {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .srow em {
+        color: var(--accent);
+        font-style: normal;
+        font-size: 11px;
+      }
+      .srow button,
+      label.btn {
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+      label.btn {
+        flex-direction: row;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #262a35;
+        cursor: pointer;
+      }
+      label.btn:hover {
+        border-color: var(--accent);
+      }
+
+      .acard {
+        border: 1px solid var(--line);
+        border-left-width: 4px;
+        border-radius: 4px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .ahead {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ahead b {
+        flex: 1;
+      }
+      .ahead input[type="color"] {
+        width: 34px;
+        height: 26px;
+        padding: 0;
+      }
+      .arow {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .arow input {
+        flex: 1;
+        min-width: 0;
+      }
+      .arow output {
+        min-width: 34px;
+        text-align: right;
+        color: var(--ink);
+        font-size: 12px;
+      }
+      .app.open { grid-template-columns: minmax(0, 720px) 360px; }
+      @media (max-width: 1100px) { .app.open { grid-template-columns: minmax(0, 720px); } }
+      .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+      .bar select { flex: 0 1 140px; }
+      .fpick { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; grid-column: 1/-1; }
+
+      /* ===== recording layout: only the picture on screen, controls live below ===== */
+      html { scrollbar-width: none; background: #000; }
+      html::-webkit-scrollbar { display: none; }
+      body { background: #000; overflow-x: hidden; }
+      .app, .app.open { display: block; padding: 0; gap: 0; }
+      .stage { display: block; }
+      canvas#c {
+        width: min(100vw, calc(100vh * var(--ar, 1)));
+        width: min(100vw, calc(100dvh * var(--ar, 1)));
+        height: auto; aspect-ratio: var(--ar, 1);
+        margin: 0 auto; border-radius: 0; cursor: default; background: #000;
+      }
+      .app.open .stage { position: sticky; top: 0; z-index: 20; background: #000; border-bottom: 1px solid var(--line); }
+      .app.open canvas#c {
+        width: min(100vw, calc(44vh * var(--ar, 1)));
+        width: min(100vw, calc(44dvh * var(--ar, 1)));
+      }
+      .bar { max-width: 760px; margin: 14px auto; padding: 0 16px; }
+      .panel { position: static; max-height: none; overflow: visible; width: min(760px, calc(100% - 32px)); margin: 0 auto 60px; scroll-margin-top: 48vh; }
+      .tabs { flex-wrap: wrap; }
+      .tabs button { flex: 1 1 auto; }
+      html[data-astyle="image"] [data-only="proc"],
+      html[data-astyle="proc"] [data-only="image"] { display: none !important; }
+    

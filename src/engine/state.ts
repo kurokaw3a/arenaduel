@@ -1,0 +1,37 @@
+import type { Fighter } from "./types";
+// Изменяемое состояние игры, общее для всех модулей
+export const S = {} as {
+  CW: number;
+  CH: any;
+  QUAL: number;
+  roster: Fighter[];
+  sel: number;
+  slot: any;
+  mode: any;
+  fighters: any[];
+  texts: any[];
+  beams: any[];
+  bullets: any[];
+  shake: number;
+  state: any;
+  winner: any;
+  punch: number;
+  fx: number;
+  fy: number;
+  slowT: number;
+  overT: number;
+  saveT: any;
+  ents: any[];
+  parts: any[];
+  paused: any;
+  FXQ: number;
+  idb: any;
+  curTab: any;
+  ac: any;
+  customHit: any;
+  last: any;
+  gUndo: any[];
+  gArm: any;
+  gClip: any;
+  lkTry: number;
+};

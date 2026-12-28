@@ -1,0 +1,40 @@
+import { init as m0 } from "./config";
+import { init as m1 } from "./storage";
+import { init as m2 } from "./images";
+import { init as m3 } from "./abilities";
+import { init as m4 } from "./arena-geometry";
+import { init as m5 } from "./scene";
+import { init as m6 } from "./weapons";
+import { init as m7 } from "./saved-sounds";
+import { init as m8 } from "./per-fighter-ability-settings";
+import { init as m9 } from "./roster-helpers";
+import { init as m10 } from "./audio";
+import { init as m11 } from "./game";
+import { init as m12 } from "./drawing";
+import { init as m13 } from "./controls";
+import { init as m14 } from "./roster-ui";
+import { init as m15 } from "./arena-editor";
+import { init as m16 } from "./background-video-format-editor";
+
+let started = false;
+export function startEngine() {
+  if (started) return;
+  started = true;
+  m0();
+  m1();
+  m2();
+  m3();
+  m4();
+  m5();
+  m6();
+  m7();
+  m8();
+  m9();
+  m10();
+  m11();
+  m12();
+  m13();
+  m14();
+  m15();
+  m16();
+}
